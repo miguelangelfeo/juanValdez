@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Juan Valdez | Premium Colombian Coffee</title>
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#e9c176",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#5d4201",
+                        "on-surface-variant": "#594140",
+                        "surface-tint": "#b22834",
+                        "surface-bright": "#fcf9f4",
+                        "background": "#fcf9f4",
+                        "outline": "#8d706f",
+                        "tertiary-fixed": "#ffdea5",
+                        "inverse-surface": "#31302d",
+                        "inverse-on-surface": "#f3f0eb",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "on-primary-fixed": "#410007",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#dcdad5",
+                        "tertiary": "#503800",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#755750",
+                        "tertiary-container": "#6b4f0e",
+                        "surface-container-high": "#ebe8e3",
+                        "secondary-fixed": "#ffdad2",
+                        "on-primary-fixed-variant": "#90081f",
+                        "primary-container": "#a31b2a",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#1c1c19",
+                        "on-secondary-fixed": "#2b1611",
+                        "surface-variant": "#e5e2dd",
+                        "on-tertiary-container": "#eac278",
+                        "on-background": "#1c1c19",
+                        "on-secondary-container": "#7a5b54",
+                        "secondary-container": "#ffd7ce",
+                        "secondary-fixed-dim": "#e5beb5",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#f0ede9",
+                        "surface": "#fcf9f4",
+                        "surface-container-low": "#f6f3ee",
+                        "inverse-primary": "#ffb3b1",
+                        "on-primary-container": "#ffb5b3",
+                        "primary": "#7f0018",
+                        "surface-container-highest": "#e5e2dd",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#261900",
+                        "on-secondary-fixed-variant": "#5c403a",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffdad8",
+                        "outline-variant": "#e1bebd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Noto Serif", "serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .editorial-caption { text-transform: uppercase; letter-spacing: 0.1rem; font-weight: 700; font-size: 0.75rem; }
+        .editorial-shadow { box-shadow: 0 32px 64px -12px rgba(28, 28, 25, 0.06); }
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Noto Serif', serif; }
+    </style>
+
+    <!-- React Dependencies -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+</head>
+<body class="bg-surface text-on-surface">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+        // --- Shared Components ---
+
+        const Navbar = () => {
+            const location = useLocation();
+            const isEducation = location.pathname === '/education';
+            const isShop = location.pathname === '/shop' || location.pathname.startsWith('/product');
+            
+            return (
+                <nav className="bg-surface/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 transition-all duration-300 border-b border-outline-variant/10">
+                    <div className="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+                        <Link to="/" className="text-2xl font-bold tracking-tighter text-[#7f0018] dark:text-[#a31b2a] font-headline">Juan Valdez</Link>
+                        <div className="hidden md:flex items-center space-x-10">
+                            <Link to="/shop" className={`text-sm font-semibold tracking-wide transition-colors ${isShop ? 'text-[#7f0018] border-b-2 border-[#7f0018] pb-1' : 'text-[#755750] dark:text-stone-400 hover:text-[#7f0018]'}`}>Shop</Link>
+                            <Link to="/education" className={`text-sm font-semibold tracking-wide transition-colors ${isEducation ? 'text-[#7f0018] border-b-2 border-[#7f0018] pb-1' : 'text-[#755750] dark:text-stone-400 hover:text-[#7f0018]'}`}>Education</Link>
+                        </div>
+                        <div className="flex items-center space-x-6 text-[#7f0018] dark:text-[#a31b2a]">
+                            <button className="hover:scale-95 transition-transform"><span className="material-symbols-outlined">search</span></button>
+                            <button className="hover:scale-95 transition-transform"><span className="material-symbols-outlined">language</span></button>
+                            <button className="relative hover:scale-95 transition-transform flex items-center gap-1">
+                                <span className="material-symbols-outlined">shopping_bag</span>
+                                <span className="bg-primary text-on-primary text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">2</span>
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+            );
+        };
+
+        const Footer = () => (
+            <footer className="bg-[#755750] dark:bg-stone-950 text-[#fcf9f4] w-full mt-20 pt-16 pb-8 transition-colors">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 max-w-screen-2xl mx-auto">
+                    <div className="space-y-6">
+                        <div className="text-xl font-bold text-[#fcf9f4] uppercase tracking-widest font-headline">Juan Valdez</div>
+                        <p className="text-[#fcf9f4]/70 font-body text-sm leading-relaxed italic">Preserving the soul of Colombian coffee since 1959.</p>
+                        <div className="flex space-x-4">
+                            <span className="material-symbols-outlined cursor-pointer hover:text-white transition-colors">social_leaderboard</span>
+                            <span className="material-symbols-outlined cursor-pointer hover:text-white transition-colors">retweet</span>
+                            <span className="material-symbols-outlined cursor-pointer hover:text-white transition-colors">video_youtube</span>
+                        </div>
+                    </div>
+                    <div className="space-y-4">
+                        <h4 className="font-headline font-bold text-lg mb-6 italic">Explore</h4>
+                        <ul className="space-y-3 font-label text-sm uppercase tracking-wider">
+                            <li><a className="text-[#fcf9f4]/70 hover:text-white transition-colors" href="#">Sustainability</a></li>
+                            <li><a className="text-[#fcf9f4]/70 hover:text-white transition-colors" href="#">Origin Map</a></li>
+                            <li><a className="text-[#fcf9f4]/70 hover:text-white transition-colors" href="#">Brewing Guides</a></li>
+                        </ul>
+                    </div>
+                    <div className="space-y-4">
+                        <h4 className="font-headline font-bold text-lg mb-6 italic">Company</h4>
+                        <ul className="space-y-3 font-label text-sm uppercase tracking-wider">
+                            <li><a className="text-[#fcf9f4]/70 hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+                            <li><a className="text-[#fcf9f4]/70 hover:text-white transition-colors" href="#">Contact</a></li>
+                            <li><a className="text-[#fcf9f4]/70 hover:text-white transition-colors" href="#">Our Story</a></li>
+                        </ul>
+                    </div>
+                    <div className="space-y-6">
+                        <h4 className="font-headline font-bold text-lg mb-6 italic">Join the Legacy</h4>
+                        <p className="text-[#fcf9f4]/70 text-sm">Subscribe for exclusive reserve updates.</p>
+                        <div className="flex border-b border-white/20 pb-2">
+                            <input className="bg-transparent border-none focus:ring-0 placeholder:text-[#fcf9f4]/40 w-full text-sm" placeholder="Email Address" type="email"/>
+                            <button className="text-white hover:text-primary transition-colors"><span className="material-symbols-outlined">arrow_forward</span></button>
+                        </div>
+                    </div>
+                </div>
+                <div className="max-w-screen-2xl mx-auto px-12 mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p className="text-[#fcf9f4]/50 text-[10px] uppercase tracking-widest font-label">© 2024 Juan Valdez Café. The Heart of Colombian Coffee Heritage.</p>
+                    <div className="flex space-x-6 text-[#fcf9f4]/50">
+                        <span className="material-symbols-outlined text-sm">public</span>
+                        <span className="text-[10px] font-bold uppercase tracking-widest">Select Region: US / EN</span>
+                    </div>
+                </div>
+            </footer>
+        );
+
+        // --- Pages ---
+
+        const HomePage = () => {
+            const navigate = useNavigate();
+            return (
+                <div>
+                    <section className="relative min-h-[921px] flex items-center overflow-hidden bg-surface-container-low">
+                        <div className="absolute inset-0 z-0">
+                            <img className="w-full h-full object-cover opacity-90 scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbgmJSWKHVMgIu4Vb4C6wAHw0krKPhyyxA2mhJzSo0ai1kPCrDXgfA0JijhjLoBaFipu7M10XakKryCslUBpNSS9q5venE1QFVtQsJloWG3uW7eiMbS8B5ztb2kRKaJTah4u0w0Vme1MmVDI_N0GV5xrLsEAp5UnzJ37fyvnCUkzfT9P_CYCZPtnabnZLyOvYNKszYtsK_omTC4PNVOCuALjEgLzjmW6PAO_Zj4TL58piLYys91SbouOvBWw-1mIYMaNEkXOYO5Vc"/>
+                            <div className="absolute inset-0 bg-gradient-to-r from-surface/80 via-transparent to-transparent"></div>
+                        </div>
+                        <div className="relative z-10 max-w-screen-2xl mx-auto px-8 md:px-12 w-full grid grid-cols-1 md:grid-cols-2 gap-12">
+                            <div className="flex flex-col justify-center space-y-8">
+                                <div className="inline-flex items-center space-x-4">
+                                    <div className="w-12 h-[1px] bg-primary"></div>
+                                    <span className="font-label text-xs tracking-[0.2em] uppercase text-secondary font-semibold">Legacy of the Mountains</span>
+                                </div>
+                                <h1 className="text-5xl md:text-7xl lg:text-8xl text-primary leading-none tracking-tight">
+                                    The Heart of <br/><span className="italic text-on-surface font-headline">Colombia</span>
+                                </h1>
+                                <p className="text-lg md:text-xl text-on-surface-variant max-w-md leading-relaxed">
+                                    From the misty peaks of the Andes to your cup, we bring the world's finest hand-picked coffee, nurtured by the heritage of 500,000 coffee-growing families.
+                                </p>
+                                <div className="flex flex-wrap gap-4 pt-4">
+                                    <button onClick={() => navigate('/shop')} className="bg-primary text-on-primary px-10 py-5 rounded-DEFAULT text-sm font-bold uppercase tracking-widest hover:bg-primary-container transition-all active:scale-95 shadow-sm">
+                                        Explore Reserve
+                                    </button>
+                                    <button className="bg-surface-container-highest/30 backdrop-blur-md text-on-surface px-10 py-5 rounded-DEFAULT text-sm font-bold uppercase tracking-widest hover:bg-surface-container-highest transition-all active:scale-95">
+                                        Our Regions
+                                    </button>
+                                </div>
+                            </div>
+                            <div className="hidden md:flex items-end justify-center">
+                                <div className="relative group">
+                                    <div className="absolute -inset-4 bg-tertiary-fixed-dim/20 rounded-xl blur-3xl group-hover:bg-tertiary-fixed-dim/30 transition-all duration-700"></div>
+                                    <img className="relative z-10 w-80 h-auto rounded-lg shadow-2xl transform rotate-3 group-hover:rotate-0 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsNuaxveRqA3fyANwtfFdvo9tGejnIvKEezc3hJ3uJpqgPlWv1gzy6ehGxx9H_OGHs1LOPKmh2G-HmiwiHESok42PYBj27oTYX0bFBi5amSgj9cX0auImptfWxyAt2gAo0rSCT-ghrJS-RTTSTCf0tReSFgQm3mxZGpMgqqnuWO4QCVoQnzMqcVUmBan2sl_ZGlgmwzEPgFp6LgWsLk5v93N7VGqFYJm3npX-pyICmfIdmW_6y47xtqU_cwYNllj10mqnWJhOMh_k"/>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="py-32 bg-surface">
+                        <div className="max-w-screen-2xl mx-auto px-8 md:px-12">
+                            <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+                                <div className="max-w-2xl">
+                                    <span className="font-label text-xs tracking-[0.2em] uppercase text-tertiary font-bold mb-4 block">Protected Designations of Origin</span>
+                                    <h2 className="text-4xl md:text-5xl lg:text-6xl text-primary leading-tight">Roots that tell a story</h2>
+                                </div>
+                                <p className="text-on-surface-variant max-w-sm mb-2">Each region offers a unique profile, shaped by altitude, volcanic soil, and the dedication of our farmers.</p>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 h-full md:h-[700px]">
+                                <div className="md:col-span-7 relative group overflow-hidden rounded-xl bg-surface-container-low h-[400px] md:h-auto">
+                                    <img className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVUOdXB75tDiLokNEenqexXhoZ7vkliehf6aMIeXcNVE-Bk9kqLVMB99ug4B-qr2KTMF2x2ioVnDLuRLHvR3WAlX9Hwwk9JTLphuokXEiQFIlmql7KtBeXqELhyBR9W0-osgKCb9ywDFJrk7vcDkcy1ayrQM-3YESDqhydWQ33bfDAi2rpnoOpyiDtWohwE47gU824lvgKQliy2rYy5I_TKLUHIM9_cxrBCC8LCltRfFFvhDqCEN5QjPOYrWnh4yipPILwV8J9F7k"/>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent"></div>
+                                    <div className="absolute bottom-0 left-0 p-10">
+                                        <span className="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Huila</span>
+                                        <h3 className="text-4xl text-white mb-2">Balanced & Citrusy</h3>
+                                        <p className="text-white/80 max-w-xs">Sweet notes and medium acidity from the heart of the southern Andes.</p>
+                                    </div>
+                                </div>
+                                <div className="md:col-span-5 relative group overflow-hidden rounded-xl bg-surface-container-low h-[400px] md:h-auto">
+                                    <img className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsnMqGiWW8Dnb0UWIX3RPTgPG_Fvgqo65M0zN3iTVGFFJN1_PEjcqEp3NAPEpG2WRpULxFU6xpGg59F3mfGPWW0dELS4PYRUM02HP_OvQWPSFI0T4E7ri7tqvOHSu9Pg3UrhtmStCeBM7Z7ZjdqdKPBKFe2Djg7LJUuAtBzscVuw8cpOUY8qPrWWDxpMEIL_RVswHDD5Mw2P0CY7tRw6L1jfBEYdcekjh5SoSBexUWhE-zBpFCCQkmtRZADE0steiX5hA1W-27I7Y"/>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+                                    <div className="absolute bottom-0 left-0 p-10">
+                                        <span className="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Antioquia</span>
+                                        <h3 className="text-4xl text-white mb-2">The Tradition</h3>
+                                        <p className="text-white/80 max-w-xs">The classic Colombian profile with herbal and fruity undertones.</p>
+                                    </div>
+                                </div>
+                                <div className="md:col-span-12 relative group overflow-hidden rounded-xl bg-surface-container-low h-[300px]">
+                                    <img className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-9o1UaiADVhbwsLEAy70hE7ykvjWuWoEKYAbU41Ce0aIQoIWT9Cghtl8NMD0kNkjcEY546Yksk37t5RVnHiF_e-5fIov6R0wUkHSh204paFK0D9jGNlBt6YsgKuRR_F2s5SlfSRXlcmo8X7udPpRv0wBHkxbxYmCZT6RTiPQ_r8yD6VoCZS0ZZPiKa7Etms5PZYP8X2mcwRsCQqGc7N3Lj5trfAJdqXVdiLiPGyDGXiaPvptWwOb48EvI4OdqweVChSICpPZEMRA"/>
+                                    <div className="absolute inset-0 bg-gradient-to-r from-tertiary/90 via-tertiary/20 to-transparent"></div>
+                                    <div className="absolute inset-0 flex items-center p-12">
+                                        <div className="max-w-md">
+                                            <span className="bg-tertiary-container text-on-tertiary-container px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Santander</span>
+                                            <h3 className="text-4xl text-white mb-2">Woody & Herbal</h3>
+                                            <p className="text-white/80">Strong character with a distinct aroma of the dry forests.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            );
+        };
+
+        const ShopPage = () => {
+            const navigate = useNavigate();
+            const products = [
+                { id: 1, name: "Huila Reserve", price: "$24.00", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAYNTFxFcesKX43_wxgcBB1gJKDVl6ApOGf2jAuJKYhuOjdkNQoytUfpxhvktcRBWn-WUTKyl6lw2ejpxRg2uwBpdupxpQVo_j-ynTWruj0YfdI5DjvN2z-NcZKuQlP8wIPeQh1dRst_wxzJjsyxHtzAkRfoOXYrSyBGi95Gpmfvh-Q5mWHAJRz-zDM_1SRGiGeMontOjf03S-4jKWncKHQevS9G755Rvj2CLdMIOVEGgIp2NO-RsjLuAdj62R8JxrCsVl8uaBm_X8", badge: "Volcanic Soil", type: "Single Origin · Medium Roast" },
+                { id: 2, name: "Sierra Nevada", price: "$32.00", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAPZhM2aT_jM-MxolyKSB2PQjBGZghkqG3zvrPYIeJVtPUOXNP2diQxMhyMWUXK3asvT8mBNPvvESxr1Tzjex9sztZOXJOBsLulgBbpc2Hy6yCvpSFf0j68eEmvuRYOpohfgVj8s0FTMt_jcMSluPNP-HyBdYNbJN7ZIUR4szWylzG5HWrSgc-Rntpp2KI3mZ54YCbS8pdywoOYTgTyK8yV5pfeH5G6gzIsZ6PmGcbO41-KoeEyG_qicu7bZ4XbXKPh_A1NZSJuf2A", badge: "Limited Edition", type: "High Altitude · Dark Roast" },
+                { id: 3, name: "Antioquia Gold", price: "$28.00", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDIHSC1kfiYbhsdmtJ9UZqu4X_rHz10iLMOhkeWi-b6K-WvZKxmy4bez0-AnRRlsD5Sg_qc4v8oqZ-MWciKrXxa5kMFkdjyIejKqWqyaZHYl9Y5_TGhZoFAFrtvol3sIcTrZfDCUSsPK6WhJNQLoByOWMfemVcN9wl4FY_b3JBvu4nNUZgkDLOFankV7_-QY44yDy_Vv1VM7rKnsawUQ8X7yRSdUGll77W33j4RQsjcfR_QEiOfJF9UDxK5iW5e7ze3UlsQNIjCRwo", type: "Heritage Blend · Medium Roast" },
+                { id: 4, name: "Volcán", price: "$24.00", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCeeNP7ECz4Ey3aVCDPopQyAYfOKCioeUMwbZGilmLtMRfrysaIfTq9t4fv_v6DM0UpvyO_8HzolB8hsoFzL6tY5okgnLJmFanJZxsO7YzO4ZnlF8fPcp0CNppHvgJ9jz9sE20XHYoDa15_ou_V-QEwyFN0CTBtAt49X6-_gjRfwudvLpG2RqpkKlexa2N7S1_sN4dhJEuoEvrzCqrgnJxgNsTJR3POVBXZSD019ZZET4LJdl6sdavzuc4yy6NlVZEP-S1ZVlrS5Y0", badge: "Best Seller", type: "Signature Series · Dark" }
+            ];
+
+            return (
+                <main className="max-w-screen-2xl mx-auto px-8">
+                    <section className="py-16 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                        <div className="md:col-span-7">
+                            <span className="text-xs font-bold tracking-[0.2em] uppercase text-secondary mb-4 block">100% Premium Colombian Coffee</span>
+                            <h1 className="text-6xl md:text-8xl font-bold tracking-tight text-primary leading-none mb-6">
+                                Harvested at <br/> the <span className="italic text-secondary font-headline">Peak</span>
+                            </h1>
+                            <p className="text-lg text-secondary max-w-lg leading-relaxed mb-8">
+                                Each bean is hand-picked across the diverse microclimates of Colombia. Experience the legacy of generations.
+                            </p>
+                            <div className="flex gap-4">
+                                <button className="bg-primary text-on-primary px-8 py-4 font-bold text-sm hover:opacity-90 transition-all rounded-DEFAULT">Explore Reserve</button>
+                                <button onClick={() => navigate('/education')} className="bg-surface-container-highest text-on-surface px-8 py-4 font-bold text-sm hover:bg-surface-variant transition-all rounded-DEFAULT">Learn Our Process</button>
+                            </div>
+                        </div>
+                        <div className="md:col-span-5 relative">
+                            <div className="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-700">
+                                <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLo8RFHq-DO3cGTnaGZDq-5Xip3jpMVr6G-Vxxw2hZCtet2kx9Bm31RKnysZiS6MnRgUcA5OGtc3tEW4j6BIX22Bq7txkQn1RfuaAEFIbflgFyuSAWfwQWaNbwzKtQ1edc-fJ08WWYoomwuXl1m-eTqc8qVfHaVJXrxyIi2q-4d9a3-gY1ISVYJ97iXbUB3zsDdwyq5nkAsvLIXIuJQnet1cFfv3VDM5fKcpkVFQ9r747DWL4Zp7ObXQedaJ1x-me_WMZpG-XgSyk"/>
+                            </div>
+                            <div className="absolute -bottom-8 -left-8 bg-tertiary-container p-6 rounded-xl shadow-xl max-w-[200px]">
+                                <span className="text-tertiary-fixed-dim text-4xl font-bold block mb-2 font-headline">94</span>
+                                <p className="text-xs font-bold uppercase tracking-widest text-on-tertiary-container">SCA Quality Score</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="mb-12">
+                        <div className="bg-surface-container-high p-4 rounded-xl flex flex-wrap items-center justify-between gap-6">
+                            <div className="flex flex-wrap items-center gap-4">
+                                <div className="flex flex-col">
+                                    <label className="text-[10px] font-bold uppercase tracking-widest text-secondary mb-1 ml-2">Region</label>
+                                    <select className="bg-surface-container-lowest border-none rounded-lg text-sm px-4 py-2 focus:ring-2 focus:ring-primary/20">
+                                        <option>All Regions</option>
+                                        <option>Huila</option>
+                                        <option>Antioquia</option>
+                                    </select>
+                                </div>
+                                <div className="flex flex-col">
+                                    <label className="text-[10px] font-bold uppercase tracking-widest text-secondary mb-1 ml-2">Roast Level</label>
+                                    <select className="bg-surface-container-lowest border-none rounded-lg text-sm px-4 py-2 focus:ring-2 focus:ring-primary/20">
+                                        <option>All Roasts</option>
+                                        <option>Light</option>
+                                        <option>Medium</option>
+                                        <option>Dark</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div className="text-sm font-bold text-secondary">
+                                Showing <span className="text-primary">12</span> distinctive origins
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16 pb-24">
+                        {products.map(p => (
+                            <div key={p.id} className="group cursor-pointer" onClick={() => p.id === 4 ? navigate('/product/volcan') : null}>
+                                <div className="aspect-[3/4] bg-surface-container-low mb-6 overflow-hidden rounded-xl relative transition-all duration-500 hover:shadow-2xl">
+                                    <img className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src={p.img}/>
+                                    {p.badge && (
+                                        <div className="absolute top-4 left-4 bg-secondary-container text-on-secondary-container text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full">
+                                            {p.badge}
+                                        </div>
+                                    )}
+                                    <button className="absolute bottom-4 right-4 bg-primary text-white p-3 rounded-full opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                                        <span className="material-symbols-outlined">add_shopping_cart</span>
+                                    </button>
+                                </div>
+                                <div className="space-y-2">
+                                    <div className="flex justify-between items-start">
+                                        <h3 className="text-2xl font-bold text-primary leading-tight font-headline">{p.name}</h3>
+                                        <span className="text-lg font-bold text-secondary">{p.price}</span>
+                                    </div>
+                                    <p className="text-xs font-bold uppercase tracking-widest text-secondary/60">{p.type}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </section>
+                </main>
+            );
+        };
+
+        const ProductPage = () => {
+            return (
+                <main>
+                    <section className="relative pt-12 md:pt-20 pb-24 overflow-hidden">
+                        <div className="max-w-screen-2xl mx-auto px-8 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-20 items-center">
+                            <div className="md:col-span-6 relative group">
+                                <div className="absolute -top-10 -left-10 w-64 h-64 bg-secondary-container opacity-20 rounded-full blur-3xl"></div>
+                                <div className="bg-surface-container-low p-8 md:p-16 rounded-lg relative z-10">
+                                    <img alt="Volcan Coffee" className="w-full h-auto object-contain transform group-hover:scale-105 transition-transform duration-700 editorial-shadow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeeNP7ECz4Ey3aVCDPopQyAYfOKCioeUMwbZGilmLtMRfrysaIfTq9t4fv_v6DM0UpvyO_8HzolB8hsoFzL6tY5okgnLJmFanJZxsO7YzO4ZnlF8fPcp0CNppHvgJ9jz9sE20XHYoDa15_ou_V-QEwyFN0CTBtAt49X6-_gjRfwudvLpG2RqpkKlexa2N7S1_sN4dhJEuoEvrzCqrgnJxgNsTJR3POVBXZSD019ZZET4LJdl6sdavzuc4yy6NlVZEP-S1ZVlrS5Y0"/>
+                                </div>
+                                <div className="absolute bottom-6 -right-4 md:-right-8 z-20">
+                                    <div className="bg-secondary-container text-on-secondary-container px-6 py-2 rounded-full font-label text-sm font-extrabold tracking-widest flex items-center gap-2 editorial-shadow">
+                                        <span className="material-symbols-outlined text-sm">volcano</span>
+                                        VOLCANIC ORIGIN
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="md:col-span-6 space-y-8">
+                                <div className="space-y-2">
+                                    <span className="font-label text-sm uppercase tracking-[0.2em] text-secondary">Premium Selection</span>
+                                    <h1 className="font-headline text-6xl lg:text-8xl text-primary leading-tight font-bold -ml-1">Volcán</h1>
+                                    <p className="font-headline text-2xl text-secondary italic">Deep, Intense, Earthy.</p>
+                                </div>
+                                <div className="flex items-center gap-4 py-2">
+                                    <div className="flex text-tertiary">
+                                        {[1,2,3,4,5].map(i => <span key={i} className="material-symbols-outlined" style={{fontVariationSettings: "'FILL' 1"}}>star</span>)}
+                                    </div>
+                                    <span className="font-label text-sm font-bold text-on-surface-variant border-l border-outline-variant pl-4 uppercase">124 REVIEWS</span>
+                                </div>
+                                <p className="text-on-surface-variant text-lg leading-relaxed max-w-xl font-body">
+                                    Grown in the mineral-rich shadows of Colombia's majestic peaks, Volcán is a tribute to the raw power of the Andes. Notes of dark chocolate and toasted nuts.
+                                </p>
+                                <div className="flex items-baseline gap-4">
+                                    <span className="text-4xl font-headline font-bold text-on-surface">$24.00</span>
+                                    <span className="text-on-surface-variant font-label text-sm">500g / 17.6oz</span>
+                                </div>
+                                <div className="pt-6 flex flex-col sm:flex-row gap-4">
+                                    <button className="bg-primary text-on-primary px-12 py-5 rounded-lg font-label font-extrabold text-sm tracking-widest hover:bg-primary-container transition-all scale-95 active:scale-90 flex-1 sm:flex-none uppercase">
+                                        Add to Cart
+                                    </button>
+                                    <button className="bg-surface-container-highest text-on-surface px-8 py-5 rounded-lg font-label font-bold text-sm tracking-widest hover:bg-surface-variant transition-all scale-95 active:scale-90 flex-1 sm:flex-none uppercase">
+                                        Find in Store
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            );
+        };
+
+        const EducationPage = () => {
+            return (
+                <main>
+                    <section className="relative h-[716px] flex items-center overflow-hidden">
+                        <div className="absolute inset-0 z-0">
+                            <img className="w-full h-full object-cover brightness-[0.8]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBIbClkKJIvc7KKhF84WQrGbRjNBoRjtKx382k6iqvvB4R5xjngHLteqYwaI3rvG8F2HqK5pfZizOSR-FSCkpfQ5rxnZ3JdP1m5TjI3ivYo4HzzkVnuxIwUSyf6NYYHkq62vz1XOW5JrZ-SZyHa9XRARksa3Dn9h92LLU__uo3pibrymCuO63sfw5UAaUrS6GwEdiavSzomRjEFURsuYH4P0NswBrTDqVE-OxNbtseg-BridDDtrtIvLEJiA4sIc--8vcFhw0OD_Q"/>
+                            <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+                        </div>
+                        <div className="container mx-auto px-8 relative z-10">
+                            <div className="max-w-3xl">
+                                <p className="editorial-caption text-primary-fixed-dim mb-4">Mastering the Craft</p>
+                                <h1 className="text-6xl md:text-8xl font-bold text-white mb-6 leading-tight font-headline">Coffee Masterclass</h1>
+                                <p className="text-xl text-white/90 font-body max-w-xl mb-10 leading-relaxed">
+                                    Journey from the high-altitude estates of Colombia to your morning cup. Learn the science of extraction and the art of the perfect pour.
+                                </p>
+                                <div className="flex space-x-4">
+                                    <button className="bg-primary text-on-primary px-8 py-4 rounded-lg font-bold hover:bg-primary-container transition-all scale-100 active:scale-95">Start Brewing</button>
+                                    <button className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-lg font-bold hover:bg-white/20 transition-all">Watch the Film</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="py-24 bg-surface-container-low">
+                        <div className="max-w-screen-2xl mx-auto px-8">
+                            <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                                <div className="max-w-2xl">
+                                    <p className="editorial-caption text-primary mb-2">The Rituals</p>
+                                    <h2 className="text-5xl font-bold text-on-surface font-headline">Choose Your Method</h2>
+                                    <p className="mt-4 text-on-surface-variant font-body text-lg">Every brewing device tells a different story. Select a method to reveal the step-by-step masterclass.</p>
+                                </div>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                {[
+                                    { title: "Drip / Pour Over", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuA0RgpUQVkTuDgB8NyLay5-amW91dI2Z90NecYIe_cTgkSwlEV7d7ITo2Q8AMwj19jSR5oStNyb3agvX-lyZ3ARRqoESR9orQuBrvdhZR36Kk7ExzxhVV-iAVnLwRE_Qj1yEQXpZ-U-VQO5Rz3xc8c2tjQmJ9MEsoh_wRlBFsC_3pmcYG5ut9v9-AmbKQQsy6-bXlPuOYXWDCq4-lIq1xzyH_Z_9XbQywZ4dp40NNbOVKMdR_JuowQDZ9bu948bBBA-_sE4QVibr3I", label: "The Classic" },
+                                    { title: "Espresso", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuC_vnu2IyybnjWNtqhkCw36pSW_6CdgwifT9VgeX41ApQAx3AnEO6ROXX4rDojEkWG71odPMy-lzQOr1kYfewo0yBtQks-wANHeoncCrO7Njd3M0MBECH_rlCHZTC0gSDnqZ_rizjr4bQPEOL5MG11RjygtmuSbwOZmv1ht5wADdUGbtteXviShiMYXHTbnV25zzQ436FX-GYOXeYtwqrDUG_52GbU7W4hwFq1ac4YEHYeYJTIzvgWksxkq_hbe_RO_n_YcMMZ4fQo", label: "The Intense" },
+                                    { title: "AeroPress", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuD0_lpDBYPfndO-C1L-9EmS_bVqHcBaOUIOBEjh69y-BHRunnyAOlj8qDktM09N7AgfU-IjztZesfrfi9lpK_KhP7P4kkY6nO0z6bHu4HARHU2siDkVkkvQ7mpN9fMh0N_cEmQTJvllmfthgiq9-0xfwXt4s269MWAsW2-Pq_khjGv8QsawKAEHMre2SZNJKBiI7M7xppA3FNbkYzZZbW3TTHeMgHkiizUY4Cmz4AcIry1BPhAlvI9kWEmGZEeVA3sYYlBGAgAky9Q", label: "The Modern" }
+                                ].map((method, i) => (
+                                    <div key={i} className="group bg-surface-container-lowest rounded-xl overflow-hidden transition-all hover:shadow-2xl hover:-translate-y-2">
+                                        <div className="aspect-square relative overflow-hidden">
+                                            <img className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src={method.img}/>
+                                            <div className="absolute top-4 right-4">
+                                                <span className="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full editorial-caption">{method.label}</span>
+                                            </div>
+                                        </div>
+                                        <div className="p-8">
+                                            <h3 className="text-2xl font-bold mb-4 font-headline">{method.title}</h3>
+                                            <p className="text-on-surface-variant mb-6 line-clamp-3">Master the precision needed for a perfect cup of {method.title}.</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            );
+        };
+
+        const App = () => {
+            return (
+                <MemoryRouter>
+                    <div className="min-h-screen flex flex-col">
+                        <Navbar />
+                        <div className="flex-grow">
+                            <Routes>
+                                <Route path="/" element={<HomePage />} />
+                                <Route path="/shop" element={<ShopPage />} />
+                                <Route path="/product/volcan" element={<ProductPage />} />
+                                <Route path="/education" element={<EducationPage />} />
+                            </Routes>
+                        </div>
+                        <Footer />
+                    </div>
+                </MemoryRouter>
+            );
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
